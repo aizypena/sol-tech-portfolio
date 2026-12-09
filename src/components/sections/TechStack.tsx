@@ -1,0 +1,5 @@
+import { Section } from '../ui/Section';
+import { techStack } from '../../data/techStack';
+export function TechStack() {
+  return <Section id="tech" className="border-b border-white/10"><div className="grid gap-8 lg:grid-cols-[.4fr_1fr]"><div><p className="label text-[10px] text-accent-400">Our toolkit</p><h2 className="mt-5 text-3xl font-semibold tracking-[-.05em]">Modern tech.<br/>Measured choices.</h2></div><ul className="grid grid-cols-2 border-l border-t border-white/10 sm:grid-cols-3 lg:grid-cols-4">{techStack.map((tech,i) => <li key={tech.name} className="group flex min-h-28 flex-col justify-between border-b border-r border-white/10 p-4 transition-colors hover:bg-white/[.04]"><span className="font-mono text-[8px] text-white/25">{String(i+1).padStart(2,'0')}</span><div className="flex items-center gap-3"><img src={tech.icon} alt="" loading="lazy" className="h-5 w-5 grayscale transition group-hover:grayscale-0"/><span className="text-sm font-semibold">{tech.name}</span></div></li>)}</ul></div></Section>;
+}
