@@ -36,11 +36,6 @@ export const projects: Project[] = [
     image: '/projects/blockhub.png',
     techTags: ['AI', 'Learning', 'Community'],
     liveUrl: 'https://blockhub.academy/',
-    socials: {
-      facebook: 'https://www.facebook.com/blockhub',
-      x: 'https://x.com/blockhubacademy',
-      youtube: 'https://www.youtube.com/@blockhubacademy',
-    },
   },
   {
     id: 'juansinag',
