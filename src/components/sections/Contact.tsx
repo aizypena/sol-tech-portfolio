@@ -1,12 +1,43 @@
-import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, Mail } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { Section } from '../ui/Section';
 import { contactInfo } from '../../data/contact';
+
 export function Contact() {
-  const [sent,setSent] = useState(false);
-  const submit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); setSent(true); e.currentTarget.reset(); };
-  const field = 'w-full border-0 border-b border-white/20 bg-transparent px-0 py-4 text-base text-white outline-none transition-colors placeholder:text-white/25 focus:border-mint';
-  return <Section id="contact" className="relative"><div className="absolute right-[-8rem] top-[-5rem] h-80 w-80 rounded-full bg-mint/10 blur-[100px]"/><div className="grid gap-16 lg:grid-cols-[.85fr_1.15fr] lg:gap-24"><div><p className="label text-[10px] text-accent-400">05 — Start a conversation</p><h2 className="display-text mt-6 text-[clamp(3.4rem,7vw,6.7rem)] font-semibold">Have an idea?<br/><span className="text-mint">Let's make it real.</span></h2><p className="mt-7 max-w-lg leading-7 text-[#94978e]">Share the challenge, the timeline, or even the half-formed thought. We usually reply within one business day.</p><a href={`mailto:${contactInfo.email}`} className="mt-10 inline-flex items-center gap-3 border-b border-white/20 pb-2 text-sm font-bold hover:border-mint hover:text-mint"><Mail className="h-4 w-4"/>{contactInfo.email}</a></div>
-    <form onSubmit={submit} className="rounded-[24px] border border-white/12 bg-white/[.025] p-6 sm:p-8"><div className="grid gap-5 sm:grid-cols-2"><label className="label text-[9px] text-white/50">Your name<input name="name" required placeholder="Jane Smith" className={field}/></label><label className="label text-[9px] text-white/50">Email address<input name="email" type="email" required placeholder="jane@company.com" className={field}/></label></div><label className="label mt-8 block text-[9px] text-white/50">What are you looking to build?<textarea name="message" required rows={4} placeholder="Tell us a little about the project..." className={`${field} resize-none`}/></label><div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between"><button className="inline-flex h-13 items-center gap-2 rounded-full bg-accent-500 px-6 text-sm font-bold text-black transition-colors hover:bg-mint">Send inquiry <ArrowUpRight className="h-4 w-4"/></button>{sent && <p role="status" className="flex items-center gap-2 text-sm text-mint"><CheckCircle2 className="h-4 w-4"/> Message ready. We'll be in touch.</p>}</div></form>
-  </div></Section>;
+  return (
+    <Section id="contact" className="relative">
+      <div className="absolute right-[-8rem] top-[-5rem] h-80 w-80 rounded-full bg-mint/10 blur-[100px]" />
+      <div className="grid gap-12 lg:grid-cols-[1fr_.8fr] lg:items-center lg:gap-24">
+        <div>
+          <p className="label text-[10px] text-accent-400">05 — Let’s talk</p>
+          <h2 className="display-text mt-6 text-[clamp(3.4rem,7vw,6.7rem)] font-semibold">
+            Ready to move<br /><span className="text-mint">your business forward?</span>
+          </h2>
+          <p className="mt-7 max-w-lg leading-7 text-[#94978e]">
+            Tell us what you’re working toward. We’ll talk through your goals and explore how the right digital product can help you get there.
+          </p>
+        </div>
+
+        <div className="rounded-[24px] border border-white/12 bg-white/[.025] p-6 sm:p-8">
+          <p className="label text-[9px] text-white/45">A good first step</p>
+          <h3 className="mt-3 text-2xl font-semibold">Start with a conversation.</h3>
+          <p className="mt-3 text-sm leading-6 text-[#94978e]">No forms to fill out. Send us an email and tell us a little about your idea.</p>
+          <a
+            href={`mailto:${contactInfo.email}?subject=Let's%20talk%20about%20a%20project`}
+            className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-full bg-accent-500 px-5 text-sm font-bold text-black transition-colors hover:bg-mint"
+          >
+            <Mail className="h-4 w-4" /> Email us <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <a href={`mailto:${contactInfo.email}`} className="mt-5 block text-sm text-white/75 transition-colors hover:text-mint">{contactInfo.email}</a>
+          <div className="mt-7 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
+            <a href={`tel:${contactInfo.phone}`} className="flex items-center gap-3 text-sm text-white/60 transition-colors hover:text-mint">
+              <Phone className="h-4 w-4 text-accent-400" /> {contactInfo.phone}
+            </a>
+            <p className="flex items-center gap-3 text-sm text-white/60">
+              <MapPin className="h-4 w-4 text-accent-400" /> {contactInfo.location}
+            </p>
+          </div>
+        </div>
+      </div>
+    </Section>
+  );
 }
