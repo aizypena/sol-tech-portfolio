@@ -18,6 +18,11 @@ export interface Project {
   techTags: string[];
   liveUrl?: string;
   repoUrl?: string;
+  socials?: {
+    facebook?: string;
+    x?: string;
+    youtube?: string;
+  };
 }
 
 export interface TeamMember {
