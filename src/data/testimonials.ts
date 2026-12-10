@@ -5,8 +5,8 @@ export const testimonials: Testimonial[] = [
     id: 't1',
     quote:
       'Sol-Tech delivered our dashboard two weeks ahead of schedule and it still runs flawlessly a year later. Communication was outstanding.',
-    author: 'Jordan Blake',
-    company: 'CTO, Finlytics',
+    author: 'Marjorie Bustamante',
+    company: 'Manager, Henscha Phils',
     avatar: 'https://i.pravatar.cc/200?img=15',
   },
   {

@@ -50,9 +50,4 @@ export interface ContactInfo {
   email: string;
   phone: string;
   location: string;
-  socials: {
-    linkedin?: string;
-    github?: string;
-    twitter?: string;
-  };
 }
