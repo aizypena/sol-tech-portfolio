@@ -24,8 +24,8 @@ export function Hero() {
     <div className="absolute left-[8%] top-28 h-24 w-px bg-gradient-to-b from-accent-500 to-transparent" aria-hidden="true" />
     <Container><div className="grid min-w-0 grid-cols-[minmax(0,1fr)] items-center gap-16 pb-24 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:gap-8 lg:pb-28">
       <div className="min-w-0"><div className="mb-8 flex items-center gap-3"><span className="h-2 w-2 shrink-0 rounded-full bg-mint shadow-[0_0_16px_#b8f742]"/><p className="label text-[9px] text-[#a5a79f] sm:text-[10px]">Independent digital product studio</p></div>
-        <h1 className="display-text max-w-[760px] text-[clamp(3rem,8.2vw,7.7rem)] font-semibold">We engineer<br/><span className="text-accent-500">the uncommon.</span></h1>
-        <p className="mt-8 max-w-xl text-base leading-7 text-[#aaaca3] sm:text-lg">Strategy, design, and engineering for digital products that need to feel as strong as they perform.</p>
+        <h1 className="display-text max-w-[760px] text-[clamp(3rem,8.2vw,7.7rem)] font-semibold">Make your next<br/><span className="text-accent-500">big move count.</span></h1>
+        <p className="mt-8 max-w-xl text-base leading-7 text-[#aaaca3] sm:text-lg">We help ambitious businesses turn bold ideas into digital products that attract customers, streamline work, and create room to grow—with strategy, design, and engineering under one roof.</p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row"><Button size="lg" onClick={() => document.querySelector('#portfolio')?.scrollIntoView()}>Explore our work <ArrowUpRight className="h-4 w-4"/></Button><Button size="lg" variant="secondary" onClick={() => document.querySelector('#contact')?.scrollIntoView()}>Tell us your idea</Button></div>
       </div><ProductPanel />
     </div></Container>
