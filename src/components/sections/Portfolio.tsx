@@ -1,35 +1,53 @@
 import { Orbit, ArrowUpRight } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { Section } from '../ui/Section';
 import { projects } from '../../data/projects';
 
 export function Portfolio() {
   const galleryRef = useRef<HTMLDivElement>(null);
-  const [cardAngles, setCardAngles] = useState<number[]>([]);
+  const animationFrameRef = useRef<number | null>(null);
 
   const updateCardAngles = useCallback(() => {
-    const gallery = galleryRef.current;
-    if (!gallery) return;
-    if (window.matchMedia('(min-width: 768px)').matches) {
-      setCardAngles([]);
-      return;
-    }
+    if (animationFrameRef.current !== null) return;
 
-    const galleryCenter = gallery.scrollLeft + gallery.clientWidth / 2;
-    setCardAngles(
-      Array.from(gallery.children, (child) => {
-        const card = child as HTMLElement;
+    animationFrameRef.current = window.requestAnimationFrame(() => {
+      animationFrameRef.current = null;
+      const gallery = galleryRef.current;
+      if (!gallery) return;
+
+      const cards = Array.from(gallery.children) as HTMLElement[];
+      if (window.matchMedia('(min-width: 768px)').matches) {
+        cards.forEach((card) => {
+          card.style.transform = '';
+        });
+        return;
+      }
+
+      const galleryCenter = gallery.scrollLeft + gallery.clientWidth / 2;
+      const radius = gallery.clientWidth * 1.05;
+      const transforms = cards.map((card) => {
         const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-        const relativePosition = (cardCenter - galleryCenter) / (gallery.clientWidth * 1.05);
-        return Math.max(-38, Math.min(38, relativePosition * 38));
-      }),
-    );
+        const position = (cardCenter - galleryCenter) / radius;
+        const angle = Math.max(-30, Math.min(30, position * 30));
+        const depth = Math.abs(angle) * 1.25;
+        const scale = 1 - Math.abs(angle) / 480;
+        return `rotateY(${angle}deg) translateZ(-${depth}px) scale(${scale})`;
+      });
+      cards.forEach((card, index) => {
+        card.style.transform = transforms[index];
+      });
+    });
   }, []);
 
   useEffect(() => {
     updateCardAngles();
     window.addEventListener('resize', updateCardAngles);
-    return () => window.removeEventListener('resize', updateCardAngles);
+    return () => {
+      window.removeEventListener('resize', updateCardAngles);
+      if (animationFrameRef.current !== null) {
+        window.cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
   }, [updateCardAngles]);
 
   return (
@@ -58,17 +76,13 @@ export function Portfolio() {
         role="region"
         aria-label="Selected work projects"
         tabIndex={0}
-        className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-600 [perspective:1100px] [transform-style:preserve-3d] md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-12 md:overflow-visible md:pb-0 md:[perspective:none] lg:gap-x-8 lg:gap-y-16"
+        className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-6 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-600 [perspective:1100px] [transform-style:preserve-3d] md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-12 md:overflow-visible md:pb-0 md:[perspective:none] lg:gap-x-8 lg:gap-y-16"
       >
         {projects.map((project, index) => (
           <article
             key={project.id}
-            style={{
-              transform: `rotateY(${cardAngles[index] ?? 0}deg) translateZ(-${Math.abs(cardAngles[index] ?? 0) * 1.5}px) scale(${1 - Math.abs(cardAngles[index] ?? 0) / 380})`,
-              transformOrigin: 'center center',
-              backfaceVisibility: 'hidden',
-            }}
-            className={`w-[82vw] max-w-[420px] shrink-0 snap-center transition-transform duration-150 md:w-auto md:max-w-none md:shrink md:transform-none md:transition-none ${index === 0 ? 'md:col-span-2' : ''}`}
+            style={{ transformOrigin: 'center center', backfaceVisibility: 'hidden' }}
+            className={`w-[82vw] max-w-[420px] shrink-0 snap-center [will-change:transform] md:w-auto md:max-w-none md:shrink md:transform-none md:[will-change:auto] ${index === 0 ? 'md:col-span-2' : ''}`}
           >
             <div className={`group relative isolate overflow-hidden rounded-[22px] bg-[#c7c5bb] ${index === 0 ? 'aspect-[4/3] md:aspect-[16/8]' : 'aspect-[4/3]'}`}>
               <img
